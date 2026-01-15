@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetCal | Máy tính calo cho chó & mèo</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    }
+
+    .glass-panel {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+  <div class="relative overflow-hidden">
+    <!-- Background glows -->
+    <div class="pointer-events-none absolute inset-0 opacity-60">
+      <div class="absolute -top-32 -left-24 h-72 w-72 rounded-full bg-cyan-500 blur-3xl"></div>
+      <div class="absolute -bottom-40 -right-32 h-80 w-80 rounded-full bg-indigo-600 blur-3xl"></div>
+      <div class="absolute inset-y-10 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-500/40 blur-3xl"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative border-b border-slate-800/70 bg-slate-950/80 glass-panel">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 lg:py-5">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-500 shadow-lg shadow-cyan-500/40">
+            <span class="text-xl font-black text-slate-950">V</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg font-semibold tracking-tight text-slate-50">VetCal</h1>
+              <span class="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-wide text-emerald-200">Beta</span>
+            </div>
+            <p class="text-xs text-slate-400">Máy tính calo khoa học cho chó & mèo.</p>
+          </div>
+        </div>
+
+        <div class="hidden items-center gap-3 text-xs text-slate-400 md:flex">
+          <div class="flex items-center gap-1">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 text-rose-400">
+              <path d="M3 13c1.5-2 3-3 5-3s3.5 1 5 3 3.5 3 5 3 3.5-1 5-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M9 13l1.2-3.5a.6.6 0 0 1 1.1 0L12.8 13l.8-2a.6.6 0 0 1 1.1 0L16 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Chuẩn thú y, định hướng khoa học.</span>
+          </div>
+          <span class="h-4 w-px bg-slate-700"></span>
+          <span>Không thay thế tư vấn của bác sĩ thú y.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="relative z-10">
+      <!-- Hero -->
+      <section class="mx-auto flex max-w-6xl flex-col gap-8 px-4 pt-6 pb-12 lg:flex-row lg:items-stretch lg:pt-10 lg:pb-16">
+        <!-- Copy -->
+        <div class="relative flex-1">
+          <div class="glass-panel relative h-full rounded-3xl border border-cyan-500/20 bg-slate-900/80 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.75)] lg:p-8">
+            <div class="mb-6 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-cyan-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.9)]"></span>
+              Vet · Nutrition · Science
+            </div>
+
+            <h2 class="text-3xl font-semibold leading-tight text-slate-50 sm:text-4xl lg:text-[2.6rem]">
+              Tính nhanh khẩu phần
+              <span class="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-300 bg-clip-text text-transparent">calo mỗi ngày</span>
+              cho chó & mèo.
+            </h2>
+            <p class="mt-4 max-w-xl text-sm text-slate-300 sm:text-base">
+              Dựa trên cân nặng, tình trạng cơ thể và thành phần dinh dưỡng (protein, fat, fiber, ash, moisture),
+              công cụ giúp bạn ước tính khẩu phần ăn hợp lý theo chuẩn thú y hiện hành.
+            </p>
+
+            <dl class="mt-6 grid grid-cols-3 gap-4 text-xs sm:text-sm">
+              <div class="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-3">
+                <dt class="text-[0.7rem] uppercase tracking-wide text-slate-400">Công thức</dt>
+                <dd class="mt-1 font-medium text-slate-50">RER · MER · Atwater</dd>
+              </div>
+              <div class="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-3">
+                <dt class="text-[0.7rem] uppercase tracking-wide text-slate-400">Đối tượng</dt>
+                <dd class="mt-1 font-medium text-slate-50">Chó & mèo mọi lứa tuổi</dd>
+              </div>
+              <div class="rounded-2xl border border-slate-700/70 bg-slate-900/80 p-3">
+                <dt class="text-[0.7rem] uppercase tracking-wide text-slate-400">Độ chính xác</dt>
+                <dd class="mt-1 font-medium text-emerald-300">Tham khảo lâm sàng</dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3 text-[0.7rem] text-slate-400">
+              <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-500/10 px-3 py-1 text-sky-100">
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/80 text-[0.6rem] font-semibold">1</span>
+                Nhập thông tin thú cưng & thức ăn
+              </div>
+              <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-1 text-emerald-100">
+                <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/80 text-[0.6rem] font-semibold">2</span>
+                Nhận kcal/ngày & g thức ăn/ngày
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image & feature side -->
+        <div class="relative mt-4 flex-1 lg:mt-0">
+          <div class="glass-panel relative h-full rounded-3xl border border-indigo-500/30 bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-slate-950/90 p-4 shadow-[0_18px_60px_rgba(15,23,42,0.95)] sm:p-5 lg:p-6">
+            <div class="absolute inset-x-4 top-4 flex items-center justify-between text-[0.65rem] uppercase tracking-[0.18em] text-slate-400">
+              <span>Labo dinh dưỡng thú y</span>
+              <span class="inline-flex items-center gap-1 text-[0.6rem] text-emerald-300">
+                <span class="h-1 w-1 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.9)]"></span>
+                <span>Realtime · On-device</span>
+              </span>
+            </div>
+
+            <div class="mt-6 overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-900/80">
+              <img
+                src="https://images.pexels.com/photos/5731861/pexels-photo-5731861.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Bác sĩ thú y đang khám cho chó và mèo"
+                loading="lazy"
+                class="h-52 w-full object-cover sm:h-56 lg:h-64"
+              />
+            </div>
+
+            <div class="mt-4 grid grid-cols-3 gap-3 text-[0.7rem] sm:text-xs">
+              <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-3">
+                <div class="flex items-center gap-1 text-cyan-300">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4">
+                    <path d="M7 3c0 6 10 6 10 12 0 3-2 6-5 6s-5-3-5-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M9 3c0 4 8 4 8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <span class="font-medium">Dinh dưỡng</span>
+                </div>
+                <p class="mt-1 text-slate-400">Tùy chỉnh theo % protein, fat, fiber, ash, moisture ghi trên nhãn thức ăn.</p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-3">
+                <div class="flex items-center gap-1 text-amber-300">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4">
+                    <path d="M4 14h16l-1 5H5l-1-5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                    <path d="M7 10c.5-2 1.8-3 5-3s4.5 1 5 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <span class="font-medium">Khẩu phần</span>
+                </div>
+                <p class="mt-1 text-slate-400">Ước tính gram thức ăn/ngày tương ứng với nhu cầu calo của thú cưng.</p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-3">
+                <div class="flex items-center gap-1 text-rose-300">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4">
+                    <path d="M4.5 13.5C3 12 2 10.5 2 8.5 2 6 3.8 4 6.2 4 7.9 4 9.5 5 10 6.6 10.5 5 12.1 4 13.8 4 16.2 4 18 6 18 8.5c0 2-1 3.5-2.5 5l-5.5 5.5-5.5-5.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                  <span class="font-medium">Thú y</span>
+                </div>
+                <p class="mt-1 text-slate-400">Công thức dựa trên khuyến cáo AAFCO/FEDIAF, mang tính tham khảo lâm sàng.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calculator & results -->
+      <section class="mx-auto max-w-6xl px-4 pb-16">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)]">
+          <!-- Calculator -->
+          <div>
+            <div class="glass-panel rounded-3xl border border-slate-800/80 bg-slate-900/85 p-5 sm:p-6 lg:p-7">
+              <div class="flex items-baseline justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">Bộ tính calo</h3>
+                  <p class="mt-2 text-sm text-slate-300">
+                    Điền thông tin bên dưới để tính nhu cầu năng lượng hằng ngày và khẩu phần thức ăn khuyến nghị.
+                  </p>
+                </div>
+              </div>
+
+              <form id="calculatorForm" class="mt-6 space-y-6" novalidate>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <!-- Pet info -->
+                  <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">1 · Thông tin thú cưng</p>
+                    <div class="space-y-3">
+                      <!-- Species -->
+                      <div>
+                        <label class="text-xs font-medium text-slate-300">Loài</label>
+                        <div class="mt-2 flex gap-2">
+                          <label class="flex flex-1 cursor-pointer items-center justify-between rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-xs hover:border-cyan-500/70 hover:bg-slate-900">
+                            <span class="flex items-center gap-2">
+                              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 text-lg">🐶</span>
+                              <span>Chó (Dog)</span>
+                            </span>
+                            <input type="radio" name="species" value="dog" class="h-3.5 w-3.5 text-cyan-500 focus:ring-cyan-500" checked />
+                          </label>
+                          <label class="flex flex-1 cursor-pointer items-center justify-between rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-xs hover:border-cyan-500/70 hover:bg-slate-900">
+                            <span class="flex items-center gap-2">
+                              <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-slate-800 text-lg">🐱</span>
+                              <span>Mèo (Cat)</span>
+                            </span>
+                            <input type="radio" name="species" value="cat" class="h-3.5 w-3.5 text-cyan-500 focus:ring-cyan-500" />
+                          </label>
+                        </div>
+                      </div>
+
+                      <!-- Weight -->
+                      <div>
+                        <label for="weight" class="text-xs font-medium text-slate-300">
+                          Cân nặng hiện tại <span class="text-slate-400">(kg)</span>
+                        </label>
+                        <div class="mt-2 flex items-center gap-2">
+                          <input
+                            id="weight"
+                            type="number"
+                            inputmode="decimal"
+                            step="0.1"
+                            min="0"
+                            placeholder="VD: 5,5"
+                            class="block w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-sm text-slate-50 placeholder-slate-500 shadow-inner shadow-black/30 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                          />
+                        </div>
+                        <p class="mt-1 text-[0.7rem] text-slate-400">
+                          Dùng cân nặng thực tế; bác sĩ thú y có thể điều chỉnh theo cân nặng lý tưởng nếu cần.
+                        </p>
+                      </div>
+
+                      <!-- Condition -->
+                      <div>
+                        <label for="condition" class="text-xs font-medium text-slate-300">Tình trạng / giai đoạn sinh lý</label>
+                        <select
+                          id="condition"
+                          class="mt-2 block w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-xs text-slate-100 shadow-inner shadow-black/30 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                        >
+                        </select>
+                        <p class="mt-1 text-[0.7rem] text-slate-400">
+                          Áp dụng hệ số MER theo loài và giai đoạn; phù hợp cho ước tính khẩu phần ban đầu.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Food composition -->
+                  <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">2 · Thành phần thức ăn (trên nhãn, %)</p>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                      <div>
+                        <label for="protein" class="font-medium text-slate-300">Protein thô</label>
+                        <input
+                          id="protein"
+                          type="number"
+                          inputmode="decimal"
+                          min="0"
+                          max="100"
+                          step="0.1"
+                          data-label="Protein thô"
+                          placeholder="VD: 28"
+                          class="mt-1 block w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-xs text-slate-50 placeholder-slate-500 shadow-inner shadow-black/30 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                        />
+                      </div>
+                      <div>
+                        <label for="fat" class="font-medium text-slate-300">Fat thô</label>
+                        <input
+                          id="fat"
+                          type="number"
+                          inputmode="decimal"
+                          min="0"
+                          max="100"
+                          step="0.1"
+                          data-label="Fat thô"
+                          placeholder="VD: 15"
+                          class="mt-1 block w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-xs text-slate-50 placeholder-slate-500 shadow-inner shadow-black/30 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                        />
+                      </div>
+                      <div>
+                        <label for="fiber" class="font-medium text-slate-300">Fiber thô</label>
+                        <input
+                          id="fiber"
+                          type="number"
+                          inputmode="decimal"
+                          min="0"
+                          max="100"
+                          step="0.1"
+                          data-label="Fiber thô"
+                          placeholder="VD: 3"
+                          class="mt-1 block w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-xs text-slate-50 placeholder-slate-500 shadow-inner shadow-black/30 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                        />
+                      </div>
+                      <div>
+                        <label for="ash" class="font-medium text-slate-300">Ash (khoáng)</label>
+                        <input
+                          id="ash"
+                          type="number"
+                          inputmode="decimal"
+                          min="0"
+                          max="100"
+                          step="0.1"
+                          data-label="Ash (khoáng)"
+                          placeholder="VD: 7"
+                          class="mt-1 block w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-xs text-slate-50 placeholder-slate-500 shadow-inner shadow-black/30 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                        />
+                      </div>
+                      <div>
+                        <label for="moisture" class="font-medium text-slate-300">Moisture (độ ẩm)</label>
+                        <input
+                          id="moisture"
+                          type="number"
+                          inputmode="decimal"
+                          min="0"
+                          max="100"
+                          step="0.1"
+                          data-label="Moisture (độ ẩm)"
+                          placeholder="VD: 10"
+                          class="mt-1 block w-full rounded-xl border border-slate-700 bg-slate-950/60 px-3 py-2 text-xs text-slate-50 placeholder-slate-500 shadow-inner shadow-black/30 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="mt-2 rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+                      <div class="flex flex-wrap items-center justify-between gap-3 text-[0.7rem]">
+                        <div class="max-w-xs">
+                          <p class="font-medium text-slate-200">Tổng & carbohydrate ước tính</p>
+                          <p class="mt-0.5 text-slate-400">
+                            Tổng = protein + fat + fiber + ash + moisture. Carbohydrate (NFE) = 100% − tổng.
+                          </p>
+                        </div>
+                        <div
+                          id="totalChip"
+                          class="flex flex-col items-end rounded-xl border border-emerald-500/40 bg-emerald-500/5 px-3 py-2 text-emerald-100"
+                        >
+                          <span class="text-[0.65rem] uppercase tracking-[0.18em]">Hiện tại</span>
+                          <div class="mt-0.5 flex items-baseline gap-2">
+                            <span id="totalPercent" class="text-sm font-semibold">0%</span>
+                            <span class="text-[0.7rem] text-slate-400">
+                              Carb ước tính:
+                              <span id="carbValue" class="font-medium text-emerald-300">—</span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="errorBox" class="mt-1 hidden rounded-xl border border-rose-500/70 bg-rose-500/10 px-3 py-2 text-[0.75rem] text-rose-100"></div>
+
+                <div class="mt-4 flex flex-col gap-3 border-t border-slate-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  <button
+                    type="submit"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/40 transition hover:from-cyan-400 hover:via-sky-400 hover:to-emerald-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-950"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4">
+                      <path d="M4 12h7m0 0L9 9m2 3-3 3m4-3h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Tính calo & khẩu phần</span>
+                  </button>
+                  <p class="text-[0.7rem] text-slate-400">
+                    Công cụ dùng cho mục đích tham khảo, không thay thế chỉ định điều trị của bác sĩ thú y.
+                  </p>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Results panel -->
+          <div>
+            <div class="glass-panel h-full rounded-3xl border border-cyan-500/40 bg-slate-950/80 p-5 sm:p-6 lg:p-7">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Kết quả ước tính</p>
+                  <p id="conditionTag" class="mt-1 text-sm text-slate-300">
+                    Chưa có dữ liệu · hãy nhập thông tin bên trái.
+                  </p>
+                </div>
+                <div class="rounded-2xl border border-cyan-500/40 bg-slate-950/90 px-3 py-2 text-[0.7rem] text-cyan-100">
+                  <p class="flex items-center gap-2">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]"></span>
+                    <span>Tính toán cục bộ · Không lưu dữ liệu</span>
+                  </p>
+                </div>
+              </div>
+
+              <div
+                id="resultsSection"
+                class="mt-4 hidden space-y-4 opacity-60 transition-opacity duration-200"
+              >
+                <div class="grid gap-4 lg:grid-cols-2">
+                  <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+                    <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-slate-400">Năng lượng hằng ngày</p>
+                    <div>
+                      <p class="text-[0.7rem] text-slate-400">Nhu cầu năng lượng dự đoán (DER)</p>
+                      <p class="mt-1 text-3xl font-semibold text-slate-50">
+                        <span id="derKcal">—</span>
+                        <span class="text-base font-normal text-slate-400">kcal/ngày</span>
+                      </p>
+                    </div>
+                    <div class="mt-2 text-[0.7rem] text-slate-400">
+                      <p>
+                        RER (nghỉ ngơi):
+                        <span id="rerKcal" class="font-medium text-slate-100">—</span>
+                        kcal/ngày.
+                      </p>
+                      <p class="mt-1">
+                        DER = RER × hệ số MER theo loài, tình trạng cơ thể và giai đoạn sinh lý.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+                    <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-slate-400">Thức ăn & khẩu phần</p>
+                    <div class="grid grid-cols-2 gap-3 text-[0.8rem]">
+                      <div>
+                        <p class="text-slate-400">Mật độ năng lượng thức ăn</p>
+                        <p class="mt-1 text-lg font-semibold text-slate-50">
+                          <span id="kcalPer100g">—</span>
+                          <span class="text-xs font-normal text-slate-400">kcal / 100 g</span>
+                        </p>
+                        <p class="text-[0.7rem] text-slate-400">
+                          <span id="kcalPerKg">—</span>
+                          kcal / kg
+                        </p>
+                      </div>
+                      <div>
+                        <p class="text-slate-400">Khẩu phần khuyến nghị</p>
+                        <p class="mt-1 text-lg font-semibold text-emerald-300">
+                          <span id="gramsPerDay">—</span>
+                          <span class="text-xs font-normal text-slate-400">g thức ăn / ngày</span>
+                        </p>
+                        <p class="mt-1 text-[0.7rem] text-slate-400">
+                          Có thể điều chỉnh ±10–20% tùy đáp ứng cơ thể & tư vấn của bác sĩ thú y.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="mt-1 rounded-xl border border-slate-800 bg-slate-950/90 p-3 text-[0.7rem] text-slate-400">
+                      <p><span class="font-medium text-slate-200">Thành phần quy đổi:</span></p>
+                      <p class="mt-0.5" id="macroSummary">Chưa có dữ liệu. Hãy nhập thành phần để xem chi tiết.</p>
+                      <p class="mt-1">
+                        Carbohydrate (NFE) ước tính:
+                        <span id="carbResult" class="font-medium text-emerald-300">—</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-slate-800 bg-slate-950/90 p-4 text-[0.7rem] text-slate-400">
+                  <p>
+                    <span class="font-semibold text-slate-200">Công thức sử dụng:</span>
+                    RER = 70 × (cân nặng^0,75);
+                    MER = RER × hệ số theo loài và tình trạng.
+                  </p>
+                  <p class="mt-1">
+                    Mật độ năng lượng thức ăn dựa trên hệ số Atwater sửa đổi cho chó/mèo:
+                    ME (kcal/100 g) ≈ 3,5 × protein% + 8,5 × fat% + 3,5 × carbohydrate% (NFE).
+                  </p>
+                  <p class="mt-1">
+                    Kết quả chỉ mang tính chất tham khảo, không thay thế khám lâm sàng và chỉ định điều trị của bác sĩ thú y.
+                  </p>
+                </div>
+              </div>
+
+              <p class="mt-4 text-[0.7rem] text-slate-500">
+                Hãy nhập đầy đủ thông tin bên trái rồi bấm
+                <span class="text-cyan-300 font-semibold">“Tính calo & khẩu phần”</span>
+                để xem kết quả chi tiết tại đây.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-slate-800/70 bg-slate-950/90">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-[0.7rem] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <p>VetCal tính toán trực tiếp trên trình duyệt, không lưu bất kỳ dữ liệu cá nhân nào.</p>
+        <p>&copy; 2026 · VetCal · Thiết kế giao diện bởi AI theo yêu cầu của bạn.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const speciesRadios = document.querySelectorAll('input[name="species"]');
+      const conditionSelect = document.getElementById("condition");
+      const errorBox = document.getElementById("errorBox");
+      const resultsSection = document.getElementById("resultsSection");
+      const totalChip = document.getElementById("totalChip");
+      const carbsValueSpan = document.getElementById("carbValue");
+      const totalPercentSpan = document.getElementById("totalPercent");
+      const form = document.getElementById("calculatorForm");
+      const conditionTag = document.getElementById("conditionTag");
+      const macroIds = ["protein", "fat", "fiber", "ash", "moisture"];
+
+      const conditionPresets = {
+        dog: [
+          { value: "dog_neutered", label: "Chó trưởng thành đã triệt sản", factor: 1.6, hint: "MER ≈ 1,6 × RER" },
+          { value: "dog_intact", label: "Chó trưởng thành nguyên vẹn", factor: 1.8, hint: "MER ≈ 1,8 × RER" },
+          { value: "dog_puppy_0_4", label: "Chó con 0–4 tháng", factor: 3.0, hint: "MER ≈ 3,0 × RER" },
+          { value: "dog_puppy_4_adult", label: "Chó con 4 tháng–trưởng thành", factor: 2.0, hint: "MER ≈ 2,0 × RER" },
+          { value: "dog_weight_loss", label: "Chó cần giảm cân", factor: 1.0, hint: "MER ≈ 1,0 × RER" },
+          { value: "dog_weight_gain", label: "Chó gầy / cần tăng cân", factor: 1.2, hint: "MER ≈ 1,2 × RER" }
+        ],
+        cat: [
+          { value: "cat_neutered", label: "Mèo trưởng thành đã triệt sản", factor: 1.2, hint: "MER ≈ 1,2 × RER" },
+          { value: "cat_intact", label: "Mèo trưởng thành nguyên vẹn", factor: 1.4, hint: "MER ≈ 1,4 × RER" },
+          { value: "cat_kitten_0_4", label: "Mèo con 0–4 tháng", factor: 2.5, hint: "MER ≈ 2,5 × RER" },
+          { value: "cat_kitten_4_adult", label: "Mèo con 4 tháng–trưởng thành", factor: 2.0, hint: "MER ≈ 2,0 × RER" },
+          { value: "cat_weight_loss", label: "Mèo cần giảm cân", factor: 0.8, hint: "MER ≈ 0,8 × RER" },
+          { value: "cat_weight_gain", label: "Mèo gầy / cần tăng cân", factor: 1.2, hint: "MER ≈ 1,2 × RER" }
+        ]
+      };
+
+      function getSelectedSpecies() {
+        const checked = Array.from(speciesRadios).find(r => r.checked);
+        return checked ? checked.value : "dog";
+      }
+
+      function populateConditions(species) {
+        const presets = conditionPresets[species] || [];
+        conditionSelect.innerHTML = "";
+        const group = document.createElement("optgroup");
+        group.label = species === "dog" ? "Chó" : "Mèo";
+        presets.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.value;
+          opt.textContent = item.label + " – " + item.hint;
+          opt.dataset.factor = String(item.factor);
+          group.appendChild(opt);
+        });
+        conditionSelect.appendChild(group);
+      }
+
+      function parseInputNumber(inputElement) {
+        if (!inputElement) return NaN;
+        const raw = (inputElement.value || "").replace(",", ".");
+        const val = parseFloat(raw);
+        return Number.isNaN(val) ? NaN : val;
+      }
+
+      function formatNumber(num, decimals) {
+        if (!Number.isFinite(num)) return "—";
+        return num.toLocaleString("vi-VN", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function updateMacrosSummary() {
+        let total = 0;
+        let hasAny = false;
+        macroIds.forEach(id => {
+          const el = document.getElementById(id);
+          const val = parseInputNumber(el);
+          if (!Number.isNaN(val)) {
+            hasAny = true;
+            total += val;
+          }
+        });
+
+        totalPercentSpan.textContent = hasAny ? formatNumber(total, 1) + "%" : "0%";
+
+        if (!hasAny) {
+          carbsValueSpan.textContent = "—";
+          totalChip.classList.remove("border-rose-500/70", "bg-rose-500/10", "text-rose-100");
+          totalChip.classList.add("border-emerald-500/40", "bg-emerald-500/5", "text-emerald-100");
+          return;
+        }
+
+        if (total > 100.0001) {
+          carbsValueSpan.textContent = "—";
+          totalChip.classList.remove("border-emerald-500/40", "bg-emerald-500/5", "text-emerald-100");
+          totalChip.classList.add("border-rose-500/70", "bg-rose-500/10", "text-rose-100");
+        } else {
+          const carbs = 100 - total;
+          carbsValueSpan.textContent = formatNumber(carbs, 1) + "%";
+          totalChip.classList.remove("border-rose-500/70", "bg-rose-500/10", "text-rose-100");
+          totalChip.classList.add("border-emerald-500/40", "bg-emerald-500/5", "text-emerald-100");
+        }
+      }
+
+      function clearError() {
+        errorBox.textContent = "";
+        errorBox.classList.add("hidden");
+      }
+
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.classList.remove("hidden");
+        if (resultsSection) {
+          resultsSection.classList.add("opacity-60");
+        }
+      }
+
+      function clearResults() {
+        if (!resultsSection) return;
+        resultsSection.classList.add("hidden");
+        resultsSection.classList.remove("opacity-100");
+        resultsSection.classList.add("opacity-60");
+      }
+
+      function updateConditionTag() {
+        const species = getSelectedSpecies();
+        const speciesLabel = species === "dog" ? "Chó" : "Mèo";
+        const option = conditionSelect.options[conditionSelect.selectedIndex];
+        const conditionText = option ? option.textContent : "Chưa chọn tình trạng";
+        conditionTag.textContent = speciesLabel + " · " + conditionText;
+      }
+
+      // Initial setup
+      populateConditions(getSelectedSpecies());
+      updateMacrosSummary();
+      updateConditionTag();
+
+      speciesRadios.forEach(radio => {
+        radio.addEventListener("change", () => {
+          populateConditions(getSelectedSpecies());
+          updateConditionTag();
+          clearResults();
+          clearError();
+        });
+      });
+
+      conditionSelect.addEventListener("change", () => {
+        updateConditionTag();
+        clearResults();
+        clearError();
+      });
+
+      macroIds.forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", () => {
+          updateMacrosSummary();
+          clearError();
+          clearResults();
+        });
+      });
+
+      const weightInput = document.getElementById("weight");
+      if (weightInput) {
+        weightInput.addEventListener("input", () => {
+          clearError();
+          clearResults();
+        });
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        clearError();
+
+        const species = getSelectedSpecies();
+        const weight = parseInputNumber(weightInput);
+
+        if (Number.isNaN(weight) || weight <= 0) {
+          showError("Vui lòng nhập cân nặng hợp lệ (kg) cho thú cưng.");
+          weightInput.focus();
+          return;
+        }
+
+        const selectedOption = conditionSelect.options[conditionSelect.selectedIndex];
+        if (!selectedOption) {
+          showError("Vui lòng chọn tình trạng / giai đoạn sinh lý cho thú cưng.");
+          conditionSelect.focus();
+          return;
+        }
+
+        const factor = parseFloat(selectedOption.dataset.factor || "0");
+        if (!(factor > 0)) {
+          showError("Hệ số năng lượng không hợp lệ. Hãy thử chọn lại tùy chọn khác.");
+          conditionSelect.focus();
+          return;
+        }
+
+        const values = {};
+        let totalMacros = 0;
+        for (const id of macroIds) {
+          const el = document.getElementById(id);
+          const val = parseInputNumber(el);
+          if (Number.isNaN(val)) {
+            showError("Vui lòng nhập đầy đủ thành phần " + (el.dataset.label || id) + " (%).");
+            el.focus();
+            return;
+          }
+          if (val < 0 || val > 100) {
+            showError("Giá trị " + (el.dataset.label || id) + " phải nằm trong khoảng 0–100%.");
+            el.focus();
+            return;
+          }
+          values[id] = val;
+          totalMacros += val;
+        }
+
+        if (totalMacros > 100.0001) {
+          showError(
+            "Tổng phần trăm (protein + fat + fiber + ash + moisture) đang lớn hơn 100%. Vui lòng kiểm tra lại theo nhãn thức ăn."
+          );
+          return;
+        }
+
+        const carbs = Math.max(0, 100 - totalMacros);
+
+        // Energy requirements
+        const RER = 70 * Math.pow(weight, 0.75);
+        const DER = RER * factor;
+
+        // Food energy density using modified Atwater factors
+        const protein = values.protein;
+        const fat = values.fat;
+        const kcalPer100g = 3.5 * protein + 8.5 * fat + 3.5 * carbs;
+        const kcalPerKg = kcalPer100g * 10;
+        const kcalPerGram = kcalPer100g / 100;
+
+        if (!(kcalPerGram > 0)) {
+          showError("Mật độ năng lượng thức ăn đang bằng 0. Vui lòng kiểm tra lại thành phần nhập vào.");
+          return;
+        }
+
+        const gramsPerDay = DER / kcalPerGram;
+
+        // Update UI
+        const derKcalSpan = document.getElementById("derKcal");
+        const rerKcalSpan = document.getElementById("rerKcal");
+        const kcalPer100gSpan = document.getElementById("kcalPer100g");
+        const kcalPerKgSpan = document.getElementById("kcalPerKg");
+        const gramsPerDaySpan = document.getElementById("gramsPerDay");
+        const macroSummary = document.getElementById("macroSummary");
+        const carbResultSpan = document.getElementById("carbResult");
+
+        derKcalSpan.textContent = formatNumber(DER, 0);
+        rerKcalSpan.textContent = formatNumber(RER, 0);
+        kcalPer100gSpan.textContent = formatNumber(kcalPer100g, 0);
+        kcalPerKgSpan.textContent = formatNumber(kcalPerKg, 0);
+        gramsPerDaySpan.textContent = formatNumber(gramsPerDay, 0);
+        carbResultSpan.textContent = formatNumber(carbs, 1) + "%";
+
+        macroSummary.textContent =
+          "Protein " + formatNumber(values.protein, 1) + "%, " +
+          "Fat " + formatNumber(values.fat, 1) + "%, " +
+          "Fiber " + formatNumber(values.fiber, 1) + "%, " +
+          "Ash " + formatNumber(values.ash, 1) + "%, " +
+          "Moisture " + formatNumber(values.moisture, 1) + "%, " +
+          "Carbohydrate (ước tính) " + formatNumber(carbs, 1) + "%";
+
+        updateMacrosSummary();
+        updateConditionTag();
+
+        if (resultsSection) {
+          resultsSection.classList.remove("hidden");
+          resultsSection.classList.remove("opacity-60");
+          resultsSection.classList.add("opacity-100");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
